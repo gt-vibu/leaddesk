@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: leaddesk
+      POSTGRES_PASSWORD: leaddesk
+      POSTGRES_DB: leaddesk
+    ports:
+      - '5433:5432'
+    volumes:
+      - leaddesk_pgdata:/var/lib/postgresql/data
+
+volumes:
+  leaddesk_pgdata:
